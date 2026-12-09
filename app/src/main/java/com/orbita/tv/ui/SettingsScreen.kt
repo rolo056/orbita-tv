@@ -25,6 +25,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.orbita.tv.data.AppSettings
 import com.orbita.tv.data.BufferPreset
+import com.orbita.tv.data.ImagenCanal
 import com.orbita.tv.data.NetSettings
 import com.orbita.tv.data.VariantOrder
 
@@ -122,6 +123,19 @@ fun SettingsScreen(
             OrderOption("Directo primero", "Menos retardo y mejor imagen, pero muere en el primer corte.",
                 net.variantOrder == VariantOrder.TS_FIRST) {
                 onChange(settings.copy(net = net.copy(variantOrder = VariantOrder.TS_FIRST)))
+            }
+        }
+
+        Spacer(Modifier.height(8.dp))
+        SectionTitle("IMAGEN DE LOS CANALES")
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            OrderOption("Pantalla completa", "Llena la pantalla, como otros reproductores. Arregla los canales que se ven angostos.",
+                settings.imagenCanal == ImagenCanal.LLENAR) {
+                onChange(settings.copy(imagenCanal = ImagenCanal.LLENAR))
+            }
+            OrderOption("Proporción original", "Respeta la forma que anuncia el canal. Puede dejar franjas a los lados.",
+                settings.imagenCanal == ImagenCanal.ORIGINAL) {
+                onChange(settings.copy(imagenCanal = ImagenCanal.ORIGINAL))
             }
         }
 

@@ -34,6 +34,7 @@ object Prefs {
     private val kLiveDesign = booleanPreferencesKey("liveDesign")
     private val kFavoritos = stringPreferencesKey("favoritos")
     private val kBiblioteca = stringPreferencesKey("biblioteca")
+    private val kImagenCanal = stringPreferencesKey("imagenCanal")
 
     @Volatile
     var snapshot: AppSettings = AppSettings()
@@ -67,6 +68,8 @@ object Prefs {
             liveDesign = p[kLiveDesign] ?: false,
             favorites = (p[kFavoritos] ?: "").split(",")
                 .mapNotNull { it.trim().toIntOrNull() }.toSet(),
+            imagenCanal = runCatching { ImagenCanal.valueOf(p[kImagenCanal] ?: "") }
+                .getOrDefault(ImagenCanal.LLENAR),
         )
         return snapshot
     }
@@ -92,6 +95,7 @@ object Prefs {
             p[kSkinUrl] = s.skinUrl
             p[kLiveDesign] = s.liveDesign
             p[kFavoritos] = s.favorites.joinToString(",")
+            p[kImagenCanal] = s.imagenCanal.name
         }
     }
 
