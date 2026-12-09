@@ -796,6 +796,7 @@ private fun App(cuentaDePrueba: Account?, seccionDePrueba: Seccion?, aparienciaD
                 seccion = seccion,
                 secciones = listOf(seccion),
                 onSeccion = {},
+                imagenCanal = settings.imagenCanal,
             )
 
             Seccion.PELICULAS -> CatalogoScreen(

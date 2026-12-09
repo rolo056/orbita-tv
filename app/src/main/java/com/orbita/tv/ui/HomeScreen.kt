@@ -59,6 +59,7 @@ import androidx.compose.ui.viewinterop.AndroidView
 import androidx.media3.ui.AspectRatioFrameLayout
 import androidx.media3.ui.PlayerView
 import coil.compose.AsyncImage
+import com.orbita.tv.data.ImagenCanal
 import com.orbita.tv.data.Skin
 import com.orbita.tv.net.Category
 import com.orbita.tv.net.Channel
@@ -122,6 +123,7 @@ fun HomeScreen(
     seccion: Seccion = Seccion.EN_VIVO,
     secciones: List<Seccion> = listOf(Seccion.EN_VIVO),
     onSeccion: (Seccion) -> Unit = {},
+    imagenCanal: ImagenCanal = ImagenCanal.LLENAR,
 ) {
     val skin = Tint.skin
     val esTv = isTvDevice()
@@ -334,12 +336,12 @@ fun HomeScreen(
                     factory = { c ->
                         PlayerView(c).apply {
                             useController = false
-                            resizeMode = AspectRatioFrameLayout.RESIZE_MODE_FIT
                             setShutterBackgroundColor(android.graphics.Color.BLACK)
                         }
                     },
                     update = {
                         it.player = engine?.player
+                        it.resizeMode = modoDeImagen(imagenCanal)
                         // Sin tocar el mando durante horas, el televisor no
                         // tiene que saltar al protector de pantalla.
                         it.keepScreenOn = enVentana != null
@@ -747,4 +749,14 @@ private fun Aviso(texto: String?) {
         Text(texto, color = Tint.accent, fontSize = 14.sp)
     }
     Spacer(Modifier.height(10.dp))
+}
+
+/**
+ * [ImagenCanal] en el idioma de PlayerView. Llenar estira la imagen al tamano
+ * del recuadro sin recortar nada: con un canal 16:9 no cambia nada, y a uno
+ * aplastado y marcado 4:3 le devuelve su forma.
+ */
+internal fun modoDeImagen(imagen: ImagenCanal): Int = when (imagen) {
+    ImagenCanal.LLENAR -> AspectRatioFrameLayout.RESIZE_MODE_FILL
+    ImagenCanal.ORIGINAL -> AspectRatioFrameLayout.RESIZE_MODE_FIT
 }

@@ -8,7 +8,8 @@ desinstalar** la app del televisor ni a cargar de nuevo la cuenta.
 
 | Versión | Qué trae | Código guardado | Archivo de instalación |
 |---|---|---|---|
-| **1.0.33** | El servidor puede ser una dirección IPv6, con o sin corchetes (el puente del VPS por IPv6, para cuando el equipo de Starlink pierde IPv4); cambiar solo el servidor ya no borra favoritos ni lo visto | rama `main` (fusión del 23/10/2026) | publicación `v1.0.33` |
+| **1.0.34** | Canales a pantalla completa por defecto: Canal 5 El Líder (que el proveedor manda aplastado y marcado 4:3) ya no queda angosto con franjas a los lados; en Ajustes, "Imagen de los canales" deja volver a la proporción original. Las películas no cambian | rama `main` (fusión del 8/12/2026) | publicación `v1.0.34` |
+| **1.0.33** | El servidor puede ser una dirección IPv6, con o sin corchetes (el puente del VPS por IPv6, para cuando el equipo de Starlink pierde IPv4); cambiar solo el servidor ya no borra favoritos ni lo visto | etiqueta `respaldo-1.0.33` (commit `f2608a3`) | publicación `v1.0.33` |
 | **1.0.32** | Volver al canal anterior ya no da "canal detenido 403" (el proveedor no deja reabrir por HLS un canal recién dejado; la app lo abre directo); al cambiar de canal, negro hasta la imagen nueva en vez de la anterior congelada | etiqueta `respaldo-1.0.32` (commit `7447f0c`) | publicación `v1.0.32` |
 | **1.0.31** | Registro de fallas: cada vez que un canal o la lista fallan, el aparato anota la hora y cómo estaba su red (proveedor, IPv4, IPv6, wifi, memoria); se lee en Diagnóstico | etiqueta `respaldo-1.0.31` (commit `18ce048`) | publicación `v1.0.31` |
 | **1.0.30** | Canales entrelazados sin bloques verdes (no se tira la mitad del cuadro que llega sin hora); OK en una categoría lleva a su primer canal o portada; el detalle técnico muestra el formato de la imagen y el decodificador | etiqueta `respaldo-1.0.30` (commit `df22294`) | publicación `v1.0.30` |
@@ -34,7 +35,7 @@ con un número **más nuevo**. La app lo ofrece como cualquier actualización, s
 instala encima y conserva todo lo guardado. Los datos son compatibles en las
 dos direcciones: cada versión ignora lo que no conoce.
 
-## Cómo volver a la 1.0.32 (si la 1.0.33 falla)
+## Cómo volver a la 1.0.33 (si la 1.0.34 falla)
 
 Desde la carpeta del proyecto:
 
@@ -42,20 +43,20 @@ Desde la carpeta del proyecto:
 git checkout main
 git pull
 git rm -r -q app
-git checkout respaldo-1.0.32 -- app tema.json
-git commit -m "Volver a la 1.0.32"
+git checkout respaldo-1.0.33 -- app tema.json
+git commit -m "Volver a la 1.0.33"
 git push origin main
 ```
 
 - `git rm` y `git checkout` dejan la carpeta `app` y la apariencia (`tema.json`)
-  **exactamente** como estaban en la 1.0.32, incluido quitar los archivos que
+  **exactamente** como estaban en la 1.0.33, incluido quitar los archivos que
   esa versión no tenía. Sin el `git rm`, podrían quedar archivos nuevos que no
   compilan con el código viejo.
 - Todo lo demás (la firma, la compilación, las herramientas) no cambió entre
-  estas versiones, así que el resultado es la 1.0.32 tal cual.
+  estas versiones, así que el resultado es la 1.0.33 tal cual.
 - GitHub la compila en unos cuatro minutos con el número siguiente (por ejemplo
-  1.0.34) y la publica en `ultima`.
-- En el televisor aparece "Actualizar a la 1.0.34" en la pantalla de inicio.
+  1.0.35) y la publica en `ultima`.
+- En el televisor aparece "Actualizar a la 1.0.35" en la pantalla de inicio.
   OK, instalar, y listo.
 
 Lo nuevo no se pierde: sigue en la rama `desarrollo`, para corregirlo y volver
@@ -67,6 +68,7 @@ Es lo mismo, cambiando la etiqueta y el mensaje:
 
 | Para volver a | Etiqueta |
 |---|---|
+| 1.0.32 (sin servidor IPv6; cambiar el servidor borraba favoritos) | `respaldo-1.0.32` |
 | 1.0.31 (con el 403 al volver a un canal) | `respaldo-1.0.31` |
 | 1.0.30 (sin registro de fallas) | `respaldo-1.0.30` |
 | 1.0.29 (todo en el inicio, firma al pie; sin el arreglo de los canales entrelazados) | `respaldo-1.0.29` |
@@ -87,7 +89,7 @@ git push origin main
 
 El procedimiento se ensayó antes de publicar cada versión, volviendo a la
 anterior: la 1.0.28 (a la 1.0.27), la 1.0.29 (a la 1.0.28), la 1.0.30 (a la
-1.0.29), la 1.0.31 (a la 1.0.30), la 1.0.32 (a la 1.0.31) y la 1.0.33 (a la 1.0.32). Todas las veces, `app` y `tema.json`
+1.0.29), la 1.0.31 (a la 1.0.30), la 1.0.32 (a la 1.0.31), la 1.0.33 (a la 1.0.32) y la 1.0.34 (a la 1.0.33). Todas las veces, `app` y `tema.json`
 quedaron idénticos a la versión de la etiqueta, sin restos de la nueva.
 
 ## Si se cambia solo la apariencia

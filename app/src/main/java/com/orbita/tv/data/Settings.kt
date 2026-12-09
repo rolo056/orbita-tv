@@ -24,6 +24,18 @@ fun hostParaUrl(host: String): String =
 /** Orden en que se intenta pedir el canal. Ver StreamVariants. */
 enum class VariantOrder { HLS_FIRST, TS_FIRST }
 
+/**
+ * Como se acomoda la imagen de un canal en vivo en la pantalla.
+ *
+ * Hay canales que el proveedor achica y marca como 4:3 aunque la imagen sea la
+ * transmision 16:9 entera, aplastada (Canal 5 El Lider: 352x480 anunciado 4:3,
+ * medido el 8/12/2026). Respetando lo anunciado quedan franjas a los lados y
+ * la gente se ve angosta; llenando la pantalla, como hacen otros
+ * reproductores, se ve bien. Las peliculas no usan esto: ahi la proporcion
+ * anunciada es la de verdad.
+ */
+enum class ImagenCanal { LLENAR, ORIGINAL }
+
 enum class BufferPreset(val label: String, val minMs: Int, val maxMs: Int, val startMs: Int, val rebufferMs: Int) {
     NORMAL("Normal", 15_000, 50_000, 1_500, 3_000),
     SATELITE("Satélite", 30_000, 120_000, 2_500, 6_000),
@@ -68,6 +80,8 @@ data class AppSettings(
     val liveDesign: Boolean = false,
     /** Ids de canal marcados como favoritos. */
     val favorites: Set<Int> = emptySet(),
+    /** Ver [ImagenCanal]. Por defecto llena la pantalla, como otros reproductores. */
+    val imagenCanal: ImagenCanal = ImagenCanal.LLENAR,
 ) {
     companion object {
         /**
